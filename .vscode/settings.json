@@ -51,5 +51,5 @@
         "temp/": true,
         "Temp/": true
     },
-    "dotnet.defaultSolution": "project-heartbeat.slnx"
+    "dotnet.defaultSolution": "neura-construct.slnx"
 }

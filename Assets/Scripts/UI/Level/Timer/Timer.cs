@@ -11,6 +11,7 @@ namespace Painter2DExample
     {
         // These are USS class names for the control overall and the label.
         public static readonly string ussClassName = "timer";
+        // public static readonly string ussLabelClassName = "timerLabel";
 
         // These objects allow C# code to access custom USS properties.
         static CustomStyleProperty<Color> s_TrackColor = new CustomStyleProperty<Color>("--track-color");
@@ -36,7 +37,7 @@ namespace Painter2DExample
                 // Whenever the progress property changes, MarkDirtyRepaint() is named. This causes a call to the
                 // generateVisualContents callback.
                 m_Progress = value;
-                // m_Label.text = Mathf.Clamp(Mathf.Round(value), 0, 100) + "%";
+                // m_Label.text = $"{Mathf.Clamp(Mathf.Round(value), 0, 100)}";
                 MarkDirtyRepaint();
             }
         }
@@ -96,11 +97,11 @@ namespace Painter2DExample
             float height = contentRect.height;
 
             var painter = context.painter2D;
-            painter.lineWidth = 10.0f;
+            painter.lineWidth = 15.0f;
             painter.lineCap = LineCap.Butt;
+            painter.fillColor = new Color32(13, 112, 125, 204);
 
             // Draw the track
-            painter.fillColor = m_TrackColor;
             painter.strokeColor = m_TrackColor;
             painter.BeginPath();
             painter.Arc(new Vector2(width * 0.5f, height * 0.5f), width * 0.5f, 0.0f, 360.0f);
@@ -108,13 +109,10 @@ namespace Painter2DExample
             painter.Stroke();
 
             // Draw the progress
-            painter.fillColor = m_TimerColor;
             painter.strokeColor = m_TimerColor;
             painter.BeginPath();
             painter.Arc(new Vector2(width * 0.5f, height * 0.5f), width * 0.5f, -90.0f, 360.0f * (progress / 100.0f) - 90.0f);
-            painter.Fill();
             painter.Stroke();
-            
         }
     }
 }
