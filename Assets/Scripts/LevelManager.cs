@@ -40,7 +40,7 @@ public class LevelManager : MonoBehaviour
         previousBeat = GetCurrentBeat();
 
         delayTime = conductorController.secPerBeat;
-        timer = GameObject.Find("Timer");
+        // timer = GameObject.Find("Timer");
 
         if (conductorController.playGame) PopulateStoredNotes();
         isLevelRunning = true;
@@ -71,8 +71,8 @@ public class LevelManager : MonoBehaviour
 
         float currentBeat = GetCurrentBeat();
         
-        var timerText = timer.GetComponent<TextMeshProUGUI>();
-        timerText.text = currentBeat.ToString("F2");
+        // var timerText = timer.GetComponent<TextMeshProUGUI>();
+        // timerText.text = currentBeat.ToString("F2");
 
 
         float travelSeconds = 2f;
