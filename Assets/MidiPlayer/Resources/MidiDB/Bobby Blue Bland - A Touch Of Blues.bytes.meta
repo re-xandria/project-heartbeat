@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: e3034379ab6a89a46a672eec95b0e840
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 107994
+  packageName: Maestro - Midi Player Tool Kit - Free
+  packageVersion: 2.22.0
+  assetPath: Assets/MidiPlayer/Resources/MidiDB/Bobby Blue Bland - A Touch Of Blues.bytes
+  uploadId: 1014990

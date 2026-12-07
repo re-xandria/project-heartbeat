@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: b55ad02d435a11b459d44c16d5a331fb
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 107994
+  packageName: Maestro - Midi Player Tool Kit - Free
+  packageVersion: 2.22.0
+  assetPath: Assets/MidiPlayer/Resources/MidiDB/MPTK_Example 0021.bytes
+  uploadId: 1014990

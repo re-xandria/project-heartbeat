@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 25d738b5d13ff0842b947e8bd11c3132
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 107994
+  packageName: Maestro - Midi Player Tool Kit - Free
+  packageVersion: 2.22.0
+  assetPath: Assets/MidiPlayer/Resources/MidiDB/WishYouWereHere.bytes
+  uploadId: 1014990

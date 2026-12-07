@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 1bf6a0388f0a2a141850e8c94f18a60f
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 107994
+  packageName: Maestro - Midi Player Tool Kit - Free
+  packageVersion: 2.22.0
+  assetPath: Assets/MidiPlayer/Resources/MidiDB/Yves Montand - A bicyclette.bytes
+  uploadId: 1014990

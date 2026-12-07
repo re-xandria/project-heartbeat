@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 22136bb35400cd94b892c57d7c9579a8
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 107994
+  packageName: Maestro - Midi Player Tool Kit - Free
+  packageVersion: 2.22.0
+  assetPath: Assets/MidiPlayer/Resources/MidiDB/Bach - The Art of Fugue.bytes
+  uploadId: 1014990

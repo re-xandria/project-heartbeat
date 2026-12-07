@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: c7db3ad736aa037449a3e59a6fb10c12
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 107994
+  packageName: Maestro - Midi Player Tool Kit - Free
+  packageVersion: 2.22.0
+  assetPath: Assets/MidiPlayer/Resources/MidiDB/Mozart - Requiem Introitus.bytes
+  uploadId: 1014990

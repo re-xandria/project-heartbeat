@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 62d61ccefa12b534b87ffc9f08dcf65f
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 107994
+  packageName: Maestro - Midi Player Tool Kit - Free
+  packageVersion: 2.22.0
+  assetPath: Assets/MidiPlayer/Resources/MidiDB/Take 5 - by Paul Desmond.bytes
+  uploadId: 1014990

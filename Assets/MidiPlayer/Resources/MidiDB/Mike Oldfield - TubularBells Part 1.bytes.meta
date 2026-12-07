@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 7324c8353b2c9f040bd3695c1fdc3b48
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 107994
+  packageName: Maestro - Midi Player Tool Kit - Free
+  packageVersion: 2.22.0
+  assetPath: Assets/MidiPlayer/Resources/MidiDB/Mike Oldfield - TubularBells Part 1.bytes
+  uploadId: 1014990

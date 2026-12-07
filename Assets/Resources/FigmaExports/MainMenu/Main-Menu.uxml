@@ -7,7 +7,7 @@
         </ui:VisualElement>
         <ui:VisualElement style="display: flex; width: 500px; flex-direction: column; align-items: flex-start; position: absolute; left: 217px; top: 440px;">
             <ui:Button text="START GAME" class="small-button-default unity-button" style="width: initial; flex-shrink: 0; align-self: stretch;" />
-            <ui:Button text="RECORD LEVEL" class="small-button-default unity-button" style="width: initial; flex-shrink: 0; align-self: stretch;" />
+            <!-- <ui:Button text="RECORD LEVEL" class="small-button-default unity-button" style="width: initial; flex-shrink: 0; align-self: stretch;" /> -->
             <ui:Button text="ACHIEVEMENTS" class="small-button-default unity-button" style="width: initial; flex-shrink: 0; align-self: stretch;" />
             <ui:Button text="OPTIONS" class="small-button-default unity-button" style="width: initial; flex-shrink: 0; align-self: stretch;" />
             <ui:Button text="EXIT GAME" class="small-button-default unity-button" style="width: initial; flex-shrink: 0; align-self: stretch;" />

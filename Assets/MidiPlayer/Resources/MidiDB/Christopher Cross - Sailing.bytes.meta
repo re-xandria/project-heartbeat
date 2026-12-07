@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 5aeaf4661d08c8343bab35ea5331c1f1
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 107994
+  packageName: Maestro - Midi Player Tool Kit - Free
+  packageVersion: 2.22.0
+  assetPath: Assets/MidiPlayer/Resources/MidiDB/Christopher Cross - Sailing.bytes
+  uploadId: 1014990

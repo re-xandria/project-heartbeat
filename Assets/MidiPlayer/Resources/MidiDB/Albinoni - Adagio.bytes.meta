@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 3a69bba16807b424e8e48ad526505175
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 107994
+  packageName: Maestro - Midi Player Tool Kit - Free
+  packageVersion: 2.22.0
+  assetPath: Assets/MidiPlayer/Resources/MidiDB/Albinoni - Adagio.bytes
+  uploadId: 1014990

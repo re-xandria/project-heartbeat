@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 116540d46b1fc664f85fa7f8ea3811bc
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 107994
+  packageName: Maestro - Midi Player Tool Kit - Free
+  packageVersion: 2.22.0
+  assetPath: Assets/MidiPlayer/Resources/MidiDB/Patti Smith - Because the Night.bytes
+  uploadId: 1014990

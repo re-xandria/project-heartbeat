@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 404dacf324742f642a63f4b3a4f26e8a
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 107994
+  packageName: Maestro - Midi Player Tool Kit - Free
+  packageVersion: 2.22.0
+  assetPath: Assets/MidiPlayer/Resources/MidiDB/Baez Joan - Plaisir D'Amour.bytes
+  uploadId: 1014990

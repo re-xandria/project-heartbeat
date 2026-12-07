@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: fe95739bebd180d44acd501d2faeecbd
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 107994
+  packageName: Maestro - Midi Player Tool Kit - Free
+  packageVersion: 2.22.0
+  assetPath: Assets/MidiPlayer/Resources/MidiDB/Satie - Gnossienne 4.bytes
+  uploadId: 1014990

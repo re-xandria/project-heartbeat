@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 5cf5aba015f2b514fa1e417e0adb901c
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 107994
+  packageName: Maestro - Midi Player Tool Kit - Free
+  packageVersion: 2.22.0
+  assetPath: Assets/MidiPlayer/Resources/MidiDB/Mike Oldfield - Moonlight_Shadow.bytes
+  uploadId: 1014990

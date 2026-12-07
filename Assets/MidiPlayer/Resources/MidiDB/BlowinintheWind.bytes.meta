@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: be7a7fba284be7f48a1f710e87e72896
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 107994
+  packageName: Maestro - Midi Player Tool Kit - Free
+  packageVersion: 2.22.0
+  assetPath: Assets/MidiPlayer/Resources/MidiDB/BlowinintheWind.bytes
+  uploadId: 1014990

@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: a64afa1d30319044ba5efda416398aae
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 107994
+  packageName: Maestro - Midi Player Tool Kit - Free
+  packageVersion: 2.22.0
+  assetPath: Assets/MidiPlayer/Resources/MidiDB/DarkCloud2.bytes
+  uploadId: 1014990

@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 10dc498bdcb3a6441b11d01b9c757bb2
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 107994
+  packageName: Maestro - Midi Player Tool Kit - Free
+  packageVersion: 2.22.0
+  assetPath: Assets/MidiPlayer/Resources/MidiDB/Dragon Ball Z - Opening.bytes
+  uploadId: 1014990
