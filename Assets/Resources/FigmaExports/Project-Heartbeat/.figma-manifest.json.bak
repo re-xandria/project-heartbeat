@@ -8,7 +8,7 @@
             "kind": "",
             "assetName": "Level-End",
             "rootNodeId": "224:339",
-            "contentHash": "9214ce197cb719b5",
+            "contentHash": "6b6c12c349795318",
             "generated": [
                 "Level-End.uss",
                 "Level-End.uxml",
@@ -699,7 +699,7 @@
                     "props": [
                         {
                             "k": "width",
-                            "v": "991px"
+                            "v": "1042px"
                         },
                         {
                             "k": "height",
@@ -711,7 +711,7 @@
                         },
                         {
                             "k": "left",
-                            "v": "451px"
+                            "v": "429px"
                         },
                         {
                             "k": "top",
@@ -739,10 +739,10 @@
                     "layoutMode": "HORIZONTAL",
                     "gridChild": false,
                     "gridAbsolute": false,
-                    "placementOffsetX": 451.0,
+                    "placementOffsetX": 429.0,
                     "placementOffsetY": 427.0,
                     "isGroup": false,
-                    "innerW": 991.0,
+                    "innerW": 1042.0,
                     "innerH": 43.0,
                     "containerW": 0.0,
                     "containerH": 0.0,
@@ -800,10 +800,10 @@
                     "layoutMode": "HORIZONTAL",
                     "gridChild": false,
                     "gridAbsolute": false,
-                    "placementOffsetX": 451.0,
+                    "placementOffsetX": 429.0,
                     "placementOffsetY": 427.0,
                     "isGroup": false,
-                    "innerW": 991.0,
+                    "innerW": 1042.0,
                     "innerH": 43.0,
                     "containerW": 0.0,
                     "containerH": 0.0,
@@ -833,7 +833,7 @@
                         },
                         {
                             "k": "left",
-                            "v": "472px"
+                            "v": "487px"
                         },
                         {
                             "k": "top",
@@ -844,7 +844,7 @@
                     "inst": "",
                     "selector": "",
                     "templateNodeId": "",
-                    "carrier": "",
+                    "carrier": "heading-5__i",
                     "linkedTemplate": false
                 },
                 {
@@ -861,10 +861,10 @@
                     "layoutMode": "HORIZONTAL",
                     "gridChild": false,
                     "gridAbsolute": false,
-                    "placementOffsetX": 451.0,
+                    "placementOffsetX": 429.0,
                     "placementOffsetY": 427.0,
                     "isGroup": false,
-                    "innerW": 991.0,
+                    "innerW": 1042.0,
                     "innerH": 43.0,
                     "containerW": 0.0,
                     "containerH": 0.0,
@@ -894,7 +894,7 @@
                         },
                         {
                             "k": "left",
-                            "v": "880px"
+                            "v": "881px"
                         },
                         {
                             "k": "top",
@@ -2833,7 +2833,7 @@
                     "inst": "",
                     "selector": "",
                     "templateNodeId": "",
-                    "carrier": "heading-5__i",
+                    "carrier": "heading-5__i-2",
                     "linkedTemplate": false
                 },
                 {
@@ -3530,6 +3530,112 @@
                     "linkedTemplate": false
                 },
                 {
+                    "figmaNodeId": "224:931",
+                    "cssClass": "",
+                    "styleClass": "",
+                    "doc": "Level-End",
+                    "path": "",
+                    "tag": "",
+                    "classes": "",
+                    "isText": false,
+                    "shadowFromContent": false,
+                    "noShadowSpread": true,
+                    "layoutMode": "HORIZONTAL",
+                    "gridChild": false,
+                    "gridAbsolute": false,
+                    "placementOffsetX": 0.0,
+                    "placementOffsetY": 0.0,
+                    "isGroup": false,
+                    "innerW": 0.0,
+                    "innerH": 0.0,
+                    "containerW": 0.0,
+                    "containerH": 0.0,
+                    "containerIdX": "",
+                    "containerIdY": "",
+                    "rotation": 0.0,
+                    "turnByBox": false,
+                    "turnW": 0.0,
+                    "turnH": 0.0,
+                    "turnFixed": false,
+                    "turnAbove": false,
+                    "opacityHeld": false,
+                    "tint": false,
+                    "mirrored": false,
+                    "turnA": 0.0,
+                    "turnB": 0.0,
+                    "turnC": 0.0,
+                    "turnD": 0.0,
+                    "paddingOffsetLeft": 0.0,
+                    "paddingOffsetTop": 0.0,
+                    "paddingOffsetRight": 0.0,
+                    "paddingOffsetBottom": 0.0,
+                    "props": [
+                        {
+                            "k": "-unity-text-align",
+                            "v": "middle-center"
+                        }
+                    ],
+                    "vars": true,
+                    "inst": "heading-5__i",
+                    "selector": ".heading-5__i > .heading-5.heading-5.heading-5.heading-5.heading-5.heading-5.heading-5",
+                    "templateNodeId": "20:312",
+                    "carrier": "",
+                    "linkedTemplate": false
+                },
+                {
+                    "figmaNodeId": "I224:931;20:309",
+                    "cssClass": "",
+                    "styleClass": "",
+                    "doc": "Level-End",
+                    "path": "",
+                    "tag": "",
+                    "classes": "",
+                    "isText": true,
+                    "shadowFromContent": false,
+                    "noShadowSpread": false,
+                    "layoutMode": "NONE",
+                    "gridChild": false,
+                    "gridAbsolute": false,
+                    "placementOffsetX": 0.0,
+                    "placementOffsetY": 0.0,
+                    "isGroup": false,
+                    "innerW": 0.0,
+                    "innerH": 0.0,
+                    "containerW": 0.0,
+                    "containerH": 0.0,
+                    "containerIdX": "",
+                    "containerIdY": "",
+                    "rotation": 0.0,
+                    "turnByBox": false,
+                    "turnW": 0.0,
+                    "turnH": 0.0,
+                    "turnFixed": false,
+                    "turnAbove": false,
+                    "opacityHeld": false,
+                    "tint": false,
+                    "mirrored": false,
+                    "turnA": 0.0,
+                    "turnB": 0.0,
+                    "turnC": 0.0,
+                    "turnD": 0.0,
+                    "paddingOffsetLeft": 0.0,
+                    "paddingOffsetTop": 0.0,
+                    "paddingOffsetRight": 0.0,
+                    "paddingOffsetBottom": 0.0,
+                    "props": [
+                        {
+                            "k": "-unity-text-align",
+                            "v": "middle-center"
+                        }
+                    ],
+                    "vars": true,
+                    "inst": "heading-5__i",
+                    "selector": ".heading-5__i .heading-5__e.heading-5__e.heading-5__e.heading-5__e.heading-5__e.heading-5__e.heading-5__e",
+                    "templateNodeId": "20:309",
+                    "carrier": "",
+                    "linkedTemplate": false
+                },
+                {
                     "figmaNodeId": "224:908",
                     "cssClass": "",
                     "styleClass": "",
@@ -3576,8 +3682,8 @@
                         }
                     ],
                     "vars": true,
-                    "inst": "heading-5__i",
-                    "selector": ".heading-5__i > .heading-5.heading-5.heading-5.heading-5.heading-5.heading-5.heading-5",
+                    "inst": "heading-5__i-2",
+                    "selector": ".heading-5__i-2 > .heading-5.heading-5.heading-5.heading-5.heading-5.heading-5.heading-5",
                     "templateNodeId": "20:312",
                     "carrier": "",
                     "linkedTemplate": false
@@ -3847,8 +3953,12 @@
                     "name": "heading-1__i-2"
                 },
                 {
-                    "key": "inst:224:908",
+                    "key": "inst:224:931",
                     "name": "heading-5__i"
+                },
+                {
+                    "key": "inst:224:908",
+                    "name": "heading-5__i-2"
                 },
                 {
                     "key": "el:b29298a8e3821eafb88a2ccfe904785f4ab3c532:18:203",

@@ -1,0 +1,78 @@
+.small-button-default {
+    display: flex;
+    width: 400px;
+    height: 80px;
+    padding: 20px 150px 20px 50px;
+    align-items: center;
+    border-radius: 10px;
+    background-color: #FFEAF1;
+    flex-direction: row;
+    color: #C04F9E;
+    -unity-font-definition: url("project://database/Assets/TextMesh%20Pro/Fonts/Rubik-Black.ttf?fileID=12800000&guid=1aa3ea8c54a5346a08178cd91a44e3c7&type=3#Rubik-Black");
+    font-size: 20px;
+    white-space: nowrap;
+}
+
+.small-button-default:hover {
+    width: 500px;
+    height: 100px;
+    padding: 22.5px 150px 22.5px 50px;
+    background-color: #C04F9E;
+    color: #FFEAF1;
+}
+
+.level-end {
+    width: 1920px;
+    height: 1080px;
+    flex-shrink: 0;
+}
+
+.unity-ui-document__root > .level-end {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    right: 0px;
+    bottom: 0px;
+    width: auto;
+    height: auto;
+}
+
+.heading-1__i > .heading-1.heading-1.heading-1.heading-1.heading-1.heading-1.heading-1 {
+    -unity-text-outline-width: 5px;
+    -unity-text-outline-color: #C04F9E;
+    letter-spacing: 8px;
+}
+
+.heading-1__i .heading-1__e.heading-1__e.heading-1__e.heading-1__e.heading-1__e.heading-1__e.heading-1__e {
+    -unity-text-outline-width: 5px;
+    -unity-text-outline-color: #C04F9E;
+    letter-spacing: 8px;
+}
+
+.heading-1__i-2 > .heading-1.heading-1.heading-1.heading-1.heading-1.heading-1.heading-1 {
+    border-radius: 10px;
+    -unity-text-outline-width: 10px;
+    -unity-text-outline-color: #C04F9E;
+    font-size: 164px;
+    letter-spacing: 16.4px;
+}
+
+.heading-1__i-2 .heading-1__e.heading-1__e.heading-1__e.heading-1__e.heading-1__e.heading-1__e.heading-1__e {
+    -unity-text-outline-width: 10px;
+    -unity-text-outline-color: #C04F9E;
+    font-size: 164px;
+    letter-spacing: 16.4px;
+}
+
+.heading-5__i > .heading-5.heading-5.heading-5.heading-5.heading-5.heading-5.heading-5 {
+    -unity-text-align: middle-center;
+}
+
+.heading-5__i .heading-5__e.heading-5__e.heading-5__e.heading-5__e.heading-5__e.heading-5__e.heading-5__e {
+    -unity-text-align: middle-center;
+}
+
+.heading-5__i-2 > .heading-5.heading-5.heading-5.heading-5.heading-5.heading-5.heading-5 {
+    width: 100%;
+}
+

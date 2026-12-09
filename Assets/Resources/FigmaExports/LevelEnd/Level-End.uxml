@@ -16,15 +16,15 @@
         <ui:VisualElement style="height: 159px; position: absolute; left: 0px; right: 0px; top: 330px;" picking-mode="Ignore">
             <ui:VisualElement style="width: 1212px; height: 80px; border-radius: 10px 10px 0px 0px; background-color: #0D707D; position: absolute; left: 369px; top: 0px;" />
             <ui:VisualElement style="width: 1212px; height: 80px; background-color: rgba(121, 195, 205, 0.45); position: absolute; left: 369px; top: 79px;" />
-            <ui:VisualElement style="width: 991px; height: 43px; position: absolute; left: 451px; top: 97px;">
+            <ui:VisualElement style="width: 1042px; height: 43px; position: absolute; left: 429px; top: 97px;">
                 <ui:Instance template="Heading-5" style="position: absolute; left: 0px; top: 0px;">
-                    <AttributeOverrides element-name="text-0" text="000000" />
+                    <AttributeOverrides element-name="text-0" text="000000_0" />
                 </ui:Instance>
-                <ui:Instance template="Heading-5" style="position: absolute; left: 472px; top: 0px;">
-                    <AttributeOverrides element-name="text-0" text="XXX" />
+                <ui:Instance template="Heading-5" class="heading-5__i" style="position: absolute; left: 487px; top: 0px;">
+                    <AttributeOverrides element-name="text-0" text="XXX_0" />
                 </ui:Instance>
-                <ui:Instance template="Heading-5" style="position: absolute; left: 880px; top: 0px;">
-                    <AttributeOverrides element-name="text-0" text="00.0%" />
+                <ui:Instance template="Heading-5" style="position: absolute; left: 881px; top: 0px;">
+                    <AttributeOverrides element-name="text-0" text="00.0%_0" />
                 </ui:Instance>
             </ui:VisualElement>
             <ui:VisualElement style="height: 43px; position: absolute; left: 0px; right: 0px; top: 19px;" picking-mode="Ignore">
@@ -47,12 +47,12 @@
                     <AttributeOverrides element-name="text-0" text="1" />
                 </ui:Instance>
                 <ui:Instance template="Heading-5" style="position: absolute; left: 122px; top: 18px;">
-                    <AttributeOverrides element-name="text-0" text="000000" />
+                    <AttributeOverrides element-name="text-0" text="000000_1" />
                 </ui:Instance>
                 <ui:Instance template="Heading-5" style="position: absolute; left: 370px; top: 18px;">
-                    <AttributeOverrides element-name="text-0" text="XXX" />
+                    <AttributeOverrides element-name="text-0" text="XXX_1" />
                 </ui:Instance>
-                <ui:Label text="00.0%" class="unity-label" style="color: #FFEAF1; -unity-font-definition: url(&quot;project://database/Assets/TextMesh%20Pro/Fonts/Rubik-Black.ttf?fileID=12800000&amp;guid=1aa3ea8c54a5346a08178cd91a44e3c7&amp;type=3#Rubik-Black&quot;); font-size: 36px; -unity-font-style: bold; white-space: nowrap; position: absolute; left: 546px; top: 18px;" />
+                <ui:Label text="00.0%_1" class="unity-label" style="color: #FFEAF1; -unity-font-definition: url(&quot;project://database/Assets/TextMesh%20Pro/Fonts/Rubik-Black.ttf?fileID=12800000&amp;guid=1aa3ea8c54a5346a08178cd91a44e3c7&amp;type=3#Rubik-Black&quot;); font-size: 36px; -unity-font-style: bold; white-space: nowrap; position: absolute; left: 546px; top: 18px;" />
                 <ui:Label text="A" class="unity-label" style="color: #FFEAF1; -unity-font-definition: url(&quot;project://database/Assets/TextMesh%20Pro/Fonts/Rubik-Black.ttf?fileID=12800000&amp;guid=1aa3ea8c54a5346a08178cd91a44e3c7&amp;type=3#Rubik-Black&quot;); font-size: 36px; -unity-font-style: bold; white-space: nowrap; position: absolute; left: 760px; top: 18px;" />
             </ui:VisualElement>
             <ui:VisualElement style="width: 856px; height: 80px; position: absolute; left: 0px; top: 159px;">
@@ -61,12 +61,12 @@
                     <AttributeOverrides element-name="text-0" text="2" />
                 </ui:Instance>
                 <ui:Instance template="Heading-5" style="position: absolute; left: 122px; top: 18px;">
-                    <AttributeOverrides element-name="text-0" text="000000" />
+                    <AttributeOverrides element-name="text-0" text="000000_2" />
                 </ui:Instance>
                 <ui:Instance template="Heading-5" style="position: absolute; left: 370px; top: 18px;">
-                    <AttributeOverrides element-name="text-0" text="XXX" />
+                    <AttributeOverrides element-name="text-0" text="XXX_2" />
                 </ui:Instance>
-                <ui:Label text="00.0%" class="unity-label" style="color: #FFEAF1; -unity-font-definition: url(&quot;project://database/Assets/TextMesh%20Pro/Fonts/Rubik-Black.ttf?fileID=12800000&amp;guid=1aa3ea8c54a5346a08178cd91a44e3c7&amp;type=3#Rubik-Black&quot;); font-size: 36px; -unity-font-style: bold; white-space: nowrap; position: absolute; left: 546px; top: 18px;" />
+                <ui:Label text="00.0%_2" class="unity-label" style="color: #FFEAF1; -unity-font-definition: url(&quot;project://database/Assets/TextMesh%20Pro/Fonts/Rubik-Black.ttf?fileID=12800000&amp;guid=1aa3ea8c54a5346a08178cd91a44e3c7&amp;type=3#Rubik-Black&quot;); font-size: 36px; -unity-font-style: bold; white-space: nowrap; position: absolute; left: 546px; top: 18px;" />
                 <ui:Label text="A" class="unity-label" style="color: #FFEAF1; -unity-font-definition: url(&quot;project://database/Assets/TextMesh%20Pro/Fonts/Rubik-Black.ttf?fileID=12800000&amp;guid=1aa3ea8c54a5346a08178cd91a44e3c7&amp;type=3#Rubik-Black&quot;); font-size: 36px; -unity-font-style: bold; white-space: nowrap; position: absolute; left: 760px; top: 18px;" />
             </ui:VisualElement>
             <ui:VisualElement style="width: 856px; height: 80px; position: absolute; left: 0px; top: 239px;">
@@ -75,15 +75,15 @@
                     <AttributeOverrides element-name="text-0" text="3" />
                 </ui:Instance>
                 <ui:Instance template="Heading-5" style="position: absolute; left: 122px; top: 18px;">
-                    <AttributeOverrides element-name="text-0" text="000000" />
+                    <AttributeOverrides element-name="text-0" text="000000_3" />
                 </ui:Instance>
                 <ui:Instance template="Heading-5" style="position: absolute; left: 370px; top: 18px;">
-                    <AttributeOverrides element-name="text-0" text="XXX" />
+                    <AttributeOverrides element-name="text-0" text="XXX_3" />
                 </ui:Instance>
-                <ui:Label text="00.0%" class="unity-label" style="color: #FFEAF1; -unity-font-definition: url(&quot;project://database/Assets/TextMesh%20Pro/Fonts/Rubik-Black.ttf?fileID=12800000&amp;guid=1aa3ea8c54a5346a08178cd91a44e3c7&amp;type=3#Rubik-Black&quot;); font-size: 36px; -unity-font-style: bold; white-space: nowrap; position: absolute; left: 546px; top: 18px;" />
+                <ui:Label text="00.0%_3" class="unity-label" style="color: #FFEAF1; -unity-font-definition: url(&quot;project://database/Assets/TextMesh%20Pro/Fonts/Rubik-Black.ttf?fileID=12800000&amp;guid=1aa3ea8c54a5346a08178cd91a44e3c7&amp;type=3#Rubik-Black&quot;); font-size: 36px; -unity-font-style: bold; white-space: nowrap; position: absolute; left: 546px; top: 18px;" />
                 <ui:Label text="A" class="unity-label" style="color: #FFEAF1; -unity-font-definition: url(&quot;project://database/Assets/TextMesh%20Pro/Fonts/Rubik-Black.ttf?fileID=12800000&amp;guid=1aa3ea8c54a5346a08178cd91a44e3c7&amp;type=3#Rubik-Black&quot;); font-size: 36px; -unity-font-style: bold; white-space: nowrap; position: absolute; left: 760px; top: 18px;" />
             </ui:VisualElement>
-            <ui:Instance template="Heading-5" class="heading-5__i" style="position: absolute; left: 292px; top: 19px; width: 217px;">
+            <ui:Instance template="Heading-5" class="heading-5__i-2" style="position: absolute; left: 292px; top: 19px; width: 217px;">
                 <AttributeOverrides element-name="text-0" text="GAME HISTORY" />
             </ui:Instance>
         </ui:VisualElement>

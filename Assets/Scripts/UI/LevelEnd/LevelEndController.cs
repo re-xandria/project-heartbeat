@@ -14,7 +14,7 @@ public class LevelEndController : ScreenBase
         scoreManager = GameObject.Find("ScoreManager").GetComponent<ScoreManager>();
         UIManager uiManager = GameObject.Find("UIManager").GetComponent<UIManager>();
 
-        Headings5["000000"].text = "this one!";
+        Headings5["000000_0"].text = $"{scoreManager.score, 6}"; // pad to 6 digits
 
         SmallButtons["NEXT LEVEL"].OnClick = () => uiManager.ShowMainMenu();
     }

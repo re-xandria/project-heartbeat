@@ -109,7 +109,6 @@ public abstract class ScreenBase : MonoBehaviour
                 {
                     Headings4[wrapper.text] = wrapper;
                 }
-                Debug.Log("Creating Score: " + wrapper);
             }
             if (element.ClassListContains("heading-5"))
             {

@@ -5,8 +5,8 @@ using UnityEngine.UIElements;
 
 public class ScoreManager : MonoBehaviour
 {
-    private int streak = 0;
-    private int score = 0;
+    public int streak = 0;
+    public int score = 0;
 
     [System.NonSerialized] public Heading4 scoreElement;
     [System.NonSerialized] public Heading5 streakElement;

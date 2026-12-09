@@ -65,6 +65,14 @@
 }
 
 .heading-5__i > .heading-5.heading-5.heading-5.heading-5.heading-5.heading-5.heading-5 {
+    -unity-text-align: middle-center;
+}
+
+.heading-5__i .heading-5__e.heading-5__e.heading-5__e.heading-5__e.heading-5__e.heading-5__e.heading-5__e {
+    -unity-text-align: middle-center;
+}
+
+.heading-5__i-2 > .heading-5.heading-5.heading-5.heading-5.heading-5.heading-5.heading-5 {
     width: 100%;
 }
 

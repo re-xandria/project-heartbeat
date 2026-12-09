@@ -1,0 +1,21 @@
+.heading-1 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    color: #FFEAF1;
+    -unity-font-definition: url("project://database/Assets/TextMesh%20Pro/Fonts/Rubik-Black.ttf?fileID=12800000&guid=1aa3ea8c54a5346a08178cd91a44e3c7&type=3#Rubik-Black");
+    font-size: 80px;
+    -unity-font-style: bold;
+    white-space: nowrap;
+}
+
+.heading-1__e.heading-1__e.heading-1__e.heading-1__e.heading-1__e.heading-1__e.heading-1__e {
+    flex-shrink: 0;
+    color: #FFEAF1;
+    -unity-font-definition: url("project://database/Assets/TextMesh%20Pro/Fonts/Rubik-Black.ttf?fileID=12800000&guid=1aa3ea8c54a5346a08178cd91a44e3c7&type=3#Rubik-Black");
+    font-size: 80px;
+    -unity-font-style: bold;
+    white-space: nowrap;
+}
+
