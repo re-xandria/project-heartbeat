@@ -28,40 +28,11 @@ public class LevelEditor : EditorWindow
         GetWindow<LevelEditor>("Level Editor"); // Change this to update window title
     }
 
-    // private void OnGUI()
-    // {
-    //     conductorController = GameObject.Find("Conductor").GetComponent<ConductorController>();
-
-    //     GUILayout.BeginVertical();
-    //     GUILayout.Label("Upload Song MIDI Files");
-    //     if (GUILayout.Button("Upload")) GetFileData();
-    //     GUILayout.EndVertical();
-
-    //     GUILayout.Space(15);
-
-    //     // GUILayout.BeginVertical();
-    //     // // show all file names and then remove button beside it after uploading
-    //     // GUILayout.Label("Uploaded Files");
-    //     // foreach (string pathName in filePaths)
-    //     // {
-    //     //     GUILayout.BeginHorizontal();
-    //     //     GUILayout.Label(pathName);
-    //     //     if (GUILayout.Button("Remove")) filePaths.Remove(pathName);
-    //     //     GUILayout.EndHorizontal();
-    //     // }
-    //     // GUILayout.EndVertical();
-    //     GUILayout.BeginVertical();
-    //     EditorGUI.DrawRect(new Rect(0, 0, 30, 30), Color.green);
-    //     GUILayout.EndVertical();
-    // }
-
     private void CreateGUI()
     {
         CreateToolbar();
-
-        // Button uploadBtn = new Button();
-        // uploadBtn.text = "Upload Files";
-        // rootVisualElement.Add(uploadBtn);
+        rootVisualElement.Add(SongTimeline.GenerateTimeline());
+        rootVisualElement.Add(LevelTimeline.GenerateTimeline());
     }
 
     private void CreateToolbar()
@@ -93,24 +64,27 @@ public class LevelEditor : EditorWindow
                 flexDirection = FlexDirection.Row,
                 justifyContent = Justify.Center,
                 alignContent = Align.Center,
-                // minWidth = 500
+                width = Length.Percent(33)
             }
         };
         
         var timeStamp = new Label() { text = "0:00"};
-        var songProgress = new Slider
+        var songProgress = new ProgressBar
         {
             style =
             {
                 marginLeft = 10f,
                 marginRight = 10f,
-                minWidth = 200
-            }
+                width = Length.Percent(33)
+            },
+            lowValue = 0f,
+            highValue = 100f, 
+            value = 50f
         };
-        var playBtn = new ToolbarButton() { text = "Start" };
-        var stopBtn = new ToolbarButton() { text = "Stop " };
+        var playBtn = new ToolbarButton() { text = "Play" };
+        var pauseBtn = new ToolbarButton() { text = "Pause " };
         
-        List<VisualElement> songPlayerElements = new List<VisualElement> { timeStamp, songProgress, playBtn, stopBtn };
+        List<VisualElement> songPlayerElements = new List<VisualElement> { timeStamp, songProgress, playBtn, pauseBtn };
         foreach(var ele in songPlayerElements) { songPlayerContainer.Add(ele); }
         toolbar.Add(songPlayerContainer);
         
