@@ -22,6 +22,17 @@ public class LevelEditor : EditorWindow
     private NoteList noteList;
     private List<string> filePaths;
 
+    private LevelTimeline levelTimeline = new LevelTimeline(bpm, timeSignature, measures, lineGap);
+    private SongTimeline songTimeline = new SongTimeline(bpm, timeSignature, measures, lineGap); 
+
+    const int bpm = 0;
+    const int timeSignature = 4;
+    const int measures = 15; // default, calculate total measures when song is imported then padd with a few on each side
+    const int lineGap = 25;
+
+    // Match the width to what GenerateVisualContent draws in the timelines
+    static float TimelineWidth() => measures * timeSignature * lineGap + 2;
+
     [MenuItem("Window/Level Editor")]
     public static void GetWindow()
     {
@@ -31,8 +42,31 @@ public class LevelEditor : EditorWindow
     private void CreateGUI()
     {
         CreateToolbar();
-        rootVisualElement.Add(SongTimeline.GenerateTimeline());
-        rootVisualElement.Add(LevelTimeline.GenerateTimeline());
+
+        var editorContainer= new ScrollView
+        {
+            style =
+            {
+                paddingLeft = 50,
+                paddingRight = 50,
+                height = Length.Percent(100),
+            },
+            mode = ScrollViewMode.Horizontal,
+        };
+
+        var editorLayout = new VisualElement
+        {
+            style =
+            {
+                flexDirection = FlexDirection.Column,
+                // width = TimelineWidth()
+            }
+        };
+
+        editorLayout.Add(songTimeline.GenerateTimeline());
+        editorLayout.Add(levelTimeline.GenerateTimeline());
+        editorContainer.Add(editorLayout);
+        rootVisualElement.Add(editorContainer);
     }
 
     private void CreateToolbar()

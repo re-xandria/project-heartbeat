@@ -11,29 +11,32 @@ using UnityEditor.UIElements;
 
 public class LevelTimeline
 {
-
-    const int bpm = 0;
-    const int timeSignature = 4;
-    const int measures = 15; // default, calculate total measures when song is imported then padd with a few on each side
-    const int lineGap = 25;
-
+    public int bpm;
+    public int timeSignature;
+    public int measures;
+    public int lineGap;
 
     // Match the width to what GenerateVisualContent draws
-    static float TimelineWidth() => measures * timeSignature * lineGap + 2;
+    public float timelineWidth;
 
-    public static VisualElement GenerateTimeline()
+    public LevelTimeline(int _bpm, int _timeSig, int _measures, int _lineGap)
     {
+        bpm = _bpm;
+        timeSignature = _timeSig;
+        measures = _measures;
+        lineGap = _lineGap;
+        timelineWidth = measures * timeSignature * lineGap + 2;
+    }
 
-        var timelineContainer = new ScrollView
+    public VisualElement GenerateTimeline()
+    {
+        var timelineContainer = new VisualElement
         {
             style =
             {
                 flexGrow = 1,
-                paddingLeft = 50,
-                paddingRight = 50
             },
-            mode = ScrollViewMode.Horizontal,
-            horizontalScrollerVisibility = ScrollerVisibility.AlwaysVisible
+            // mode = ScrollViewMode.Horizontal,
         };
 
 
@@ -43,7 +46,7 @@ public class LevelTimeline
             {
                 flexShrink = 0,
                 height = Length.Percent(100),
-                width = TimelineWidth()
+                width = timelineWidth
             },
         };
         timelineLayout.generateVisualContent += GenerateVisualContent;
@@ -54,7 +57,7 @@ public class LevelTimeline
         return timelineContainer;
     }
 
-    private static VisualElement GenerateButtons()
+    private VisualElement GenerateButtons()
     {
         VisualElement grid = new VisualElement
         {
@@ -93,7 +96,7 @@ public class LevelTimeline
         return grid;
     }
 
-    private static void ToggleActive(Button btn)
+    public void ToggleActive(Button btn)
     {
         if (btn.style.backgroundColor != Color.blue)
         {
@@ -114,11 +117,10 @@ public class LevelTimeline
 
     }
 
-    private static void GenerateVisualContent(MeshGenerationContext context)
+    public void GenerateVisualContent(MeshGenerationContext context)
     {
         // draws vertical lines
         var painter = context.painter2D;
-        painter.strokeColor = Color.black;
         painter.lineWidth = 2; // if this changes, so does button border width
 
         Vector2 strokeOrigin = new Vector2(0, 0);
