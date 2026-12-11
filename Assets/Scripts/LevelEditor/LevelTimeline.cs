@@ -4,7 +4,6 @@ using UnityEditor;
 using System;
 using System.Linq;
 using System.Text;
-using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.UIElements;
 using UnityEditor.UIElements;
@@ -18,6 +17,7 @@ public class LevelTimeline
 
     // Match the width to what GenerateVisualContent draws
     public float timelineWidth;
+    public VisualElement timelineLayout;
 
     public LevelTimeline(int _bpm, int _timeSig, int _measures, int _lineGap)
     {
@@ -40,7 +40,7 @@ public class LevelTimeline
         };
 
 
-        VisualElement timelineLayout = new VisualElement
+        timelineLayout = new VisualElement
         {
             style =
             {
@@ -55,6 +55,17 @@ public class LevelTimeline
         List<VisualElement> timelineElements = new List<VisualElement> { timelineLayout };
         foreach (VisualElement ele in timelineElements) { timelineContainer.Add(ele); }
         return timelineContainer;
+    }
+
+    public void SetMeasures(int _measures)
+    {
+        measures = _measures;
+        timelineWidth = measures * timeSignature * lineGap + 2;
+
+        timelineLayout.style.width = timelineWidth; 
+        timelineLayout.Clear();                     
+        timelineLayout.Add(GenerateButtons());
+        timelineLayout.MarkDirtyRepaint();          
     }
 
     private VisualElement GenerateButtons()
@@ -126,7 +137,7 @@ public class LevelTimeline
         Vector2 strokeOrigin = new Vector2(0, 0);
         Vector2 strokeTarget = new Vector2(0, 1000);
 
-        for (int i = 0; i < 15; i++)
+        for (int i = 0; i < measures; i++)
         {
             painter.strokeColor = Color.white;
 

@@ -11,7 +11,6 @@ using Melanchall.DryWetMidi.Tools;
 using Melanchall.DryWetMidi.Interaction;
 using Melanchall.DryWetMidi.Multimedia;
 using Melanchall.DryWetMidi.Standards;
-using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.UIElements;
 using UnityEditor.UIElements;
@@ -22,16 +21,16 @@ public class LevelEditor : EditorWindow
     private NoteList noteList;
     private List<string> filePaths;
 
-    private LevelTimeline levelTimeline = new LevelTimeline(bpm, timeSignature, measures, lineGap);
-    private SongTimeline songTimeline = new SongTimeline(bpm, timeSignature, measures, lineGap); 
+    private LevelTimeline levelTimeline = new LevelTimeline(bpm, timeSignature, 15, lineGap);
+    private SongTimeline songTimeline = new SongTimeline(bpm, timeSignature, 15, lineGap); 
 
-    const int bpm = 0;
+    const int bpm = 120;
     const int timeSignature = 4;
-    const int measures = 15; // default, calculate total measures when song is imported then padd with a few on each side
+    int measures = 15; // default, calculate total measures when song is imported
     const int lineGap = 25;
 
     // Match the width to what GenerateVisualContent draws in the timelines
-    static float TimelineWidth() => measures * timeSignature * lineGap + 2;
+    float TimelineWidth() => measures * timeSignature * lineGap + 2;
 
     [MenuItem("Window/Level Editor")]
     public static void GetWindow()
@@ -146,8 +145,19 @@ public class LevelEditor : EditorWindow
         }
 
         MidiFile combinedMidiFile = midiFiles.MergeSimultaneously();
-        ParseMidiData(combinedMidiFile);
-        Debug.Log($"NoteList length: {noteList.noteList.Count}");
+        Debug.Log("MIDI files merged.");
+
+        measures = (int)combinedMidiFile.GetDuration<BarBeatTicksTimeSpan>().Bars + 1;
+        int tracks = (int)combinedMidiFile.GetTrackChunks().ToArray().Length; // we need to generate tracks based on distinct pitches
+        
+        songTimeline.SetMeasuresAndTracks(measures, tracks);
+        levelTimeline.SetMeasures(measures);
+
+        DisplaySongData(combinedMidiFile);
+        Debug.Log("Rendering merged file in song timeline");
+
+        // ParseMidiData(combinedMidiFile);
+        // Debug.Log($"NoteList length: {noteList.noteList.Count}");
         // SaveLevelData();
     }
 
@@ -188,4 +198,14 @@ public class LevelEditor : EditorWindow
     {
         return (float)timeInSec / conductorController.secPerBeat;
     }
+
+    private void DisplaySongData(MidiFile mergedFile)
+    {
+        // extract the file data and send a list to song timeline's function
+        List<Note> midiNotes = new List<Note>();
+        foreach(var n in mergedFile.GetNotes()) { midiNotes.Add(n); }
+
+        // create handler function in song timeline for the data
+        songTimeline.HandleSongMidiData(midiNotes, mergedFile.GetTempoMap());
+    } 
 }
