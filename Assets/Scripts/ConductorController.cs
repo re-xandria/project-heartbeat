@@ -27,7 +27,7 @@ public class ConductorController : MonoBehaviour
     public double dspSongTime;
 
     private bool songStarted;
-    public bool songRunning;
+    private bool songRunning;
 
     //an AudioSource attached to this GameObject that will play the music.
     public AudioSource musicSource;
@@ -54,7 +54,6 @@ public class ConductorController : MonoBehaviour
         secPerBeat = 60f / songBpm;
 
         if (playGame) StartSong();
-
     }
 
     // FIXEDUpdate is called once per frame
@@ -145,4 +144,13 @@ public class ConductorController : MonoBehaviour
         return Mathf.Max(0f, (float)(AudioSettings.dspTime - dspSongTime));
     }
 
+    // reset conductor to prepare for next song
+    public void Reset()
+    {
+        songPosition = 0;
+        songPositionInBeats = 0;
+        songRunning = false;
+        songStarted = false;
+        lastBeat = -1;
+    }
 }

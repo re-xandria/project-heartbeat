@@ -20,7 +20,7 @@ using UnityEditor.UIElements;
 public class LevelEditor : EditorWindow
 {
     private ConductorController conductorController;
-    private NoteList noteList;
+    private NoteListWrapper noteData;
     private List<string> filePaths;
 
     private LevelTimeline levelTimeline = new LevelTimeline(bpm, timeSignature, 15, lineGap);
@@ -175,7 +175,7 @@ public class LevelEditor : EditorWindow
         Debug.Log("Rendering merged file in song timeline");
 
         // ParseMidiData(combinedMidiFile);
-        // Debug.Log($"NoteList length: {noteList.noteList.Count}");
+        // Debug.Log($"NoteList length: {noteData.noteList.Count}");
         // SaveLevelData();
     }
 
@@ -232,7 +232,7 @@ public class LevelEditor : EditorWindow
             );
 
             Debug.Log($"{note} with time {ndata.timeStamp} and length {ndata.holdTime}");
-            noteList.noteList.Add(ndata);
+            noteData.noteList.Add(ndata);
 
             noteIdNum++;
         }
@@ -242,7 +242,7 @@ public class LevelEditor : EditorWindow
     private void SaveLevelData()
     {
         string filePath = Path.Combine(Application.dataPath, $"Scripts/LevelData/RecordedLevel.json");
-        string noteJson = JsonUtility.ToJson(noteList, true); // 2nd arg to format json nicely
+        string noteJson = JsonUtility.ToJson(noteData, true); // 2nd arg to format json nicely
         Debug.Log(noteJson);
         File.WriteAllText(filePath, noteJson);
     }

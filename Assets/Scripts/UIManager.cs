@@ -35,7 +35,7 @@ public class UIManager : MonoBehaviour
             {
                 if (!conductorController.musicSource.isPlaying)
                 {
-                    conductorController.songRunning = false;
+                    conductorController.playGame = false;
                     EndLevel();
                 }
             }
@@ -52,7 +52,6 @@ public class UIManager : MonoBehaviour
 
         GameCanvas.SetActive(true);
         LevelUI.SetActive(true);   
-        
 
         levelManagerScript.conductorController = GameObject.Find("Conductor").GetComponent<ConductorController>();
         levelManagerScript.noteParent = GameObject.Find("NoteHolderParent").GetComponent<Transform>();
@@ -89,7 +88,7 @@ public class UIManager : MonoBehaviour
             {
                 jsonString = File.ReadAllText(filePathDev);
             }
-            NoteList jsonData = JsonUtility.FromJson<NoteList>(jsonString);
+            NoteListWrapper jsonData = JsonUtility.FromJson<NoteListWrapper>(jsonString);
             levelManagerScript.NoteList = jsonData.noteList;
 
             foreach (NoteData note in jsonData.noteList)
@@ -112,6 +111,7 @@ public class UIManager : MonoBehaviour
             levelManagerScript.judgementLine = GameObject.Find("JudgementLine");
             levelManagerScript.timer = GameObject.Find("Time");
 
+            conductorController.Reset();
             levelManagerScript.enabled = true;
             conductorController.playGame = true;
         }
@@ -123,7 +123,6 @@ public class UIManager : MonoBehaviour
 
     public void EndLevel()
     {
-        // Application.Quit();
         GameCanvas.SetActive(false);
         LevelUI.SetActive(false);
         LevelEndUI.SetActive(true);
@@ -134,5 +133,6 @@ public class UIManager : MonoBehaviour
     public void ShowMainMenu()
     {
         MainMenuUI.SetActive(true);
+        LevelEndUI.SetActive(false);
     }
 }

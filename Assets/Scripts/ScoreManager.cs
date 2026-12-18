@@ -58,6 +58,12 @@ public class ScoreManager : MonoBehaviour
         scoreElement.text = score.ToString("D6");
         streakElement.text = $"1.{streak.ToString("D3")}";
     }
+
+    public void Reset()
+    {
+        score = 0;
+        streak = 0;
+    }
 }
 
 [System.Serializable]

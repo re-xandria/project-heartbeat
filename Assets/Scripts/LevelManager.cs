@@ -27,7 +27,6 @@ public class LevelManager : MonoBehaviour
     public GameObject judgementLine;
     public GameObject timer;
 
-    private float delayTime;
     public bool isLevelRunning;
 
     void Start()
@@ -35,11 +34,11 @@ public class LevelManager : MonoBehaviour
         if (!conductorController) conductorController = ConductorController.Instance;
         if (!conductorController) return;
         scoreManager = GameObject.Find("ScoreManager").GetComponent<ScoreManager>();
+        scoreManager.Reset(); // make sure score is set to 0 when level starts
 
         spawnBeat = conductorController.songPositionInBeats;
         previousBeat = GetCurrentBeat();
 
-        delayTime = conductorController.secPerBeat * 4;
         timer = GameObject.Find("Timer");
 
         if (conductorController.playGame) PopulateStoredNotes();
@@ -74,8 +73,8 @@ public class LevelManager : MonoBehaviour
         // var timerText = timer.GetComponent<TextMeshProUGUI>();
         // timerText.text = currentBeat.ToString("F2");
 
-
-        float travelSeconds = 2f;
+        float travelSeconds = 1f;
+        float delayTime = travelSeconds + .5f;
         float travelBeats = travelSeconds / conductorController.secPerBeat;
         NoteData noteToDelete = null;
 
@@ -193,7 +192,7 @@ public class LevelManager : MonoBehaviour
         if (conductorController.recordAudio)
         {
             string filePath = Path.Combine(Application.dataPath, $"Scripts/LevelData/RecordedLevel.json");
-            NoteList noteListWrapper = new NoteList();
+            NoteListWrapper noteListWrapper = new NoteListWrapper();
             noteListWrapper.noteList = NoteList;
             string noteJson = JsonUtility.ToJson(noteListWrapper, true); // 2nd arg to format json nicely
             Debug.Log(noteJson);

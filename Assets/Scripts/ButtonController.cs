@@ -113,8 +113,9 @@ public class NoteData
 }
 
 [System.Serializable]
-public class NoteList
+public class NoteListWrapper
 {
     public List<NoteData> noteList;
-
+    public NoteListWrapper() { }
+    public NoteListWrapper(List<NoteData> _list) { noteList = _list; }
 }
