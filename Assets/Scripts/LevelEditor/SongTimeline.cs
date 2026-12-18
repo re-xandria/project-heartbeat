@@ -212,6 +212,7 @@ public class SongTimeline
 
             Debug.Log($"note={note.NoteNumber}, bar={noteTimeBBT.Bars}, beat={noteTimeBBT.Beats}, lookup={buttonName}, found={btn1 != null}");
             Debug.Assert(btn1 != null, $"No timeline button named {buttonName}");
+            ////
 
             ToggleActive(btn);
         }

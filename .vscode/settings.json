@@ -51,5 +51,6 @@
         "temp/": true,
         "Temp/": true
     },
-    "dotnet.defaultSolution": "neura-construct.slnx"
+    "dotnet.defaultSolution": "neura-construct.slnx",
+    "dotnet.dotnetPath": "/usr/local/share/dotnet"
 }

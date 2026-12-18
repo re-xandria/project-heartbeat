@@ -11,8 +11,10 @@ using Melanchall.DryWetMidi.Tools;
 using Melanchall.DryWetMidi.Interaction;
 using Melanchall.DryWetMidi.Multimedia;
 using Melanchall.DryWetMidi.Standards;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.UIElements;
+using UnityEngine.Networking;
 using UnityEditor.UIElements;
 
 public class LevelEditor : EditorWindow
@@ -22,7 +24,8 @@ public class LevelEditor : EditorWindow
     private List<string> filePaths;
 
     private LevelTimeline levelTimeline = new LevelTimeline(bpm, timeSignature, 15, lineGap);
-    private SongTimeline songTimeline = new SongTimeline(bpm, timeSignature, 15, lineGap); 
+    private SongTimeline songTimeline = new SongTimeline(bpm, timeSignature, 15, lineGap);
+    private SongPlayer songPlayer;
 
     const int bpm = 120;
     const int timeSignature = 4;
@@ -42,7 +45,7 @@ public class LevelEditor : EditorWindow
     {
         CreateToolbar();
 
-        var editorContainer= new ScrollView
+        var editorContainer = new ScrollView
         {
             style =
             {
@@ -76,13 +79,15 @@ public class LevelEditor : EditorWindow
             {
                 flexDirection = FlexDirection.Row,
                 justifyContent = Justify.SpaceEvenly,
+                alignContent = Align.Center,
+
             }
         };
 
         VisualElement fileExportContainer = new VisualElement();
         fileExportContainer.style.flexDirection = FlexDirection.Row;
 
-        var exportFileNameField = new TextField() { label = "File Name", multiline = false, maxLength = 100 , value = "NewLevel.json"};
+        var exportFileNameField = new TextField() { label = "File Name", multiline = false, maxLength = 100, value = "NewLevel.json" };
         var exportFileBtn = new ToolbarButton(() => Debug.Log($"exporting...{exportFileNameField.value}")) { text = "Export NoteData" };
         fileExportContainer.Add(exportFileNameField);
         fileExportContainer.Add(exportFileBtn);
@@ -96,13 +101,13 @@ public class LevelEditor : EditorWindow
             {
                 flexDirection = FlexDirection.Row,
                 justifyContent = Justify.Center,
-                alignContent = Align.Center,
                 width = Length.Percent(33)
             }
         };
-        
-        var timeStamp = new Label() { text = "0:00"};
-        var songProgress = new ProgressBar
+
+        var songName = new Label() { name = "songName", text = "" };
+        var timeStamp = new Label() { text = "0:00" };
+        var songProgress = new Slider(0f, 100f)
         {
             style =
             {
@@ -110,21 +115,33 @@ public class LevelEditor : EditorWindow
                 marginRight = 10f,
                 width = Length.Percent(33)
             },
-            lowValue = 0f,
-            highValue = 100f, 
-            value = 50f
+            value = 50f,
+            fill = true,
         };
-        var playBtn = new ToolbarButton() { text = "Play" };
-        var pauseBtn = new ToolbarButton() { text = "Pause " };
-        
-        List<VisualElement> songPlayerElements = new List<VisualElement> { timeStamp, songProgress, playBtn, pauseBtn };
-        foreach(var ele in songPlayerElements) { songPlayerContainer.Add(ele); }
-        toolbar.Add(songPlayerContainer);
-        
-        ////////////
+        var playBtn = new ToolbarButton(() => songPlayer?.StartSong()) { name = "playBtn", text = "Play" };
+        var pauseBtn = new ToolbarButton(() => songPlayer?.PauseSong()) { name = "pauseBtn", text = "Pause " };
 
-        var uploadBtn = new ToolbarButton(GetMidiData) { text = "Upload MIDI Folder"};
-        toolbar.Add(uploadBtn);
+        List<VisualElement> songPlayerElements = new List<VisualElement> { songName, songProgress, timeStamp, playBtn, pauseBtn };
+        foreach (var ele in songPlayerElements) { songPlayerContainer.Add(ele); }
+        toolbar.Add(songPlayerContainer);
+
+        ////////////
+        /// 
+        VisualElement buttonContainer = new VisualElement
+        {
+            style =
+            {
+                flexDirection = FlexDirection.Row,
+                justifyContent = Justify.SpaceAround,
+            }
+        };
+
+        var uploadSongBtn = new ToolbarButton(GetSong) { text = "Upload Song MP3" };
+        var uploadFolderBtn = new ToolbarButton(GetMidiData) { text = "Upload MIDI Folder" };
+
+        List<VisualElement> buttonElements = new List<VisualElement> { uploadSongBtn, uploadFolderBtn };
+        foreach (var ele in buttonElements) { buttonContainer.Add(ele); }
+        toolbar.Add(buttonContainer);
 
         rootVisualElement.Add(toolbar);
     }
@@ -132,6 +149,7 @@ public class LevelEditor : EditorWindow
     private void GetMidiData()
     {
         string folderPath = EditorUtility.OpenFolderPanel("MIDI File Upload", "", "mid");
+        if (string.IsNullOrEmpty(folderPath)) return;
         filePaths = Directory.GetFiles(folderPath).ToList();
         var midiFiles = new List<MidiFile>();
 
@@ -149,7 +167,7 @@ public class LevelEditor : EditorWindow
 
         measures = (int)combinedMidiFile.GetDuration<BarBeatTicksTimeSpan>().Bars + 1;
         int tracks = (int)combinedMidiFile.GetTrackChunks().ToArray().Length; // we need to generate tracks based on distinct pitches
-        
+
         songTimeline.SetMeasuresAndTracks(measures, tracks);
         levelTimeline.SetMeasures(measures);
 
@@ -159,6 +177,41 @@ public class LevelEditor : EditorWindow
         // ParseMidiData(combinedMidiFile);
         // Debug.Log($"NoteList length: {noteList.noteList.Count}");
         // SaveLevelData();
+    }
+
+    private void GetSong()
+    {
+        string filePath = EditorUtility.OpenFilePanel("Song MP3 Upload", "", "mp3");
+        if (string.IsNullOrEmpty(filePath)) return;
+
+        UnityWebRequest req = UnityWebRequestMultimedia.GetAudioClip("file://" + filePath, AudioType.MPEG);
+        req.SendWebRequest().completed += _ =>
+        {
+            if (req.result != UnityWebRequest.Result.Success)
+            {
+                Debug.LogError($"Failed to load song: {req.error}");
+            }
+            else
+            {
+                var song = DownloadHandlerAudioClip.GetContent(req);
+                songPlayer = new SongPlayer(song);
+
+
+                rootVisualElement.Q<Label>("songName").text = Path.GetFileName(filePath);
+                var songProgress = rootVisualElement.Q<Slider>();
+                songProgress.highValue = song.length;
+                songProgress.value = 0f;
+            }
+            req.Dispose();
+        };
+
+        // song needs to be connected to the progress bar
+        // can we add an event listener that detects changes in the song timestamp?
+        // we can add an event listener to audioPlayer game object
+        // each time the time increases we need to update the progress bar
+
+        // handle changing progress by clicking somewhere in the progress bar
+
     }
 
     private void ParseMidiData(MidiFile midiFile)
@@ -203,9 +256,9 @@ public class LevelEditor : EditorWindow
     {
         // extract the file data and send a list to song timeline's function
         List<Note> midiNotes = new List<Note>();
-        foreach(var n in mergedFile.GetNotes()) { midiNotes.Add(n); }
+        foreach (var n in mergedFile.GetNotes()) { midiNotes.Add(n); }
 
         // create handler function in song timeline for the data
         songTimeline.HandleSongMidiData(midiNotes, mergedFile.GetTempoMap());
-    } 
+    }
 }
